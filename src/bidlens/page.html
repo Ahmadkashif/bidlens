@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bidlens: is this unit price odd, or is the job?</title>
+<style>
+:root{--paper:#faf8f3;--ink:#24211c;--soft:#6a6459;--line:#d9d3c6;--band:#3b5bc4;--odd:#c8431b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Gill Sans","Gill Sans MT","Trebuchet MS",sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.08;margin:0 0 10px;font-weight:600;max-width:18ch}
+h2{font-size:22px;margin:44px 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:66ch}.soft{color:var(--soft)}
+.tag{font-weight:600;margin:0 0 18px}
+form{display:grid;grid-template-columns:2fr 1fr;gap:12px 18px;margin:16px 0 10px}
+label{display:block;font-size:14px;color:var(--soft)}
+select,input{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #a59d8d;border-radius:3px;padding:8px;min-height:42px}
+input[type=range]{padding:0;accent-color:var(--band)}
+:focus-visible{outline:3px solid var(--band);outline-offset:2px}
+output{display:block;font-size:18px;margin:8px 0 4px;min-height:3em}
+output b{font-size:24px;font-weight:600}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:13px "Gill Sans","Gill Sans MT","Trebuchet MS",sans-serif;fill:var(--soft)}
+svg text.k{fill:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--soft);margin:6px 0}
+.key i{display:inline-block;width:22px;height:11px;margin-right:6px;vertical-align:-1px}
+.job{border-top:1px solid var(--line);padding:16px 0 4px}
+.job h3{margin:0;font-size:18px;font-weight:600}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);text-align:right;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}th{font-weight:600}tr.us td{font-weight:600}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--soft)}
+@media(max-width:560px){form{grid-template-columns:1fr}.wide{display:none}}
+</style>
+</head>
+<body><main>
+<h1>Is this unit price odd, or is the job?</h1>
+<p class="tag">bidlens turns past California road bids into a price range you can defend, then uses the rival bids to say who is out of line.</p>
+
+<h2>Price an item</h2>
+<p class="soft">Big quantities usually cost less per unit, and districts differ. Move the slider and type a price.</p>
+<form onsubmit="return false">
+<div><label for="item">Pay item</label><select id="item"></select></div>
+<div><label for="district">Caltrans district</label><select id="district"></select></div>
+<div><label for="qty" id="qtylabel">Quantity</label><input id="qty" type="range" min="0" max="1000" value="500"></div>
+<div><label for="price" id="pricelabel">Your unit price ($)</label><input id="price" type="number" min="0" step="any" inputmode="decimal"></div>
+</form>
+<output id="says" for="item district qty price" aria-live="polite"></output>
+<div id="chart"></div>
+<div class="key"><span><i style="background:#3b5bc4;opacity:.38"></i>8 in 10 bids expected here</span><span><i style="background:#3b5bc4;opacity:.13"></i>19 in 20 expected here</span><span><i style="background:#3b5bc4;height:2px;vertical-align:4px"></i>middle</span></div>
+
+<h2>Three real lettings</h2>
+<p class="soft">Each range was built only from bids opened before the quarter of that letting. These are the clearest cases of each kind in the test period, chosen by a fixed rule.</p>
+<div id="jobs"></div>
+
+<h2>Does the range hold?</h2>
+<p id="intro"></p>
+<div class="wrap"><table id="scores"></table></div>
+<p class="soft" style="margin-top:12px">"Bids in range" should be near 80%. "High over low" is the usual width: 2 means the top is twice the bottom. "Usual miss" is the gap between the middle price and the middle bid on the job. The search tips are the advice on the data site: same district, last three years, similar quantity.</p>
+
+<h2>Who is out of line?</h2>
+<p id="who"></p>
+
+<footer id="foot"></footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id);
+const cash=v=>'$'+(v<10?v.toFixed(2):v<1000?v.toFixed(v<100?1:0):Math.round(v).toLocaleString('en-US'));
+const num=v=>v<10?v.toFixed(1):Math.round(v).toLocaleString('en-US'),pc=v=>(v*100).toFixed(0)+'%';
+const NS='http://www.w3.org/2000/svg';
+function el(p,t,a,s){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!==undefined)e.textContent=s;p.append(e);return e}
+function ticks(lo,hi,n){const o=[];for(let d=Math.floor(lo/Math.LN10);d<=hi/Math.LN10;d++)for(const m of[1,2,5]){const v=Math.log(m)+d*Math.LN10;if(v>=lo&&v<=hi)o.push(v)}const s=Math.ceil(o.length/n);return o.filter((_,i)=>i%s==0)}
+function at(b,x){const g=b.grid;let i=1;while(i<g.length-1&&g[i][0]<x)i++;const a=g[i-1],c=g[i],t=(x-a[0])/(c[0]-a[0]);return a.map((v,k)=>v+t*(c[k]-v))}
+let touched=false;
+function book(){return D.books[$('item').value]}
+function qx(){const g=book().grid,a=g[0][0],b=g[g.length-1][0];return a+(b-a)*$('qty').value/1000}
+function draw(){
+ const b=book(),shift=b.districts[$('district').value]??0,x=qx(),now=at(b,x).slice(1).map(v=>v+shift);
+ if(!touched)$('price').value=+(Math.exp(now[2])*3).toPrecision(3);
+ const price=parseFloat($('price').value),lp=price>0?Math.log(price):null;
+ $('qtylabel').textContent='Quantity: '+num(Math.exp(x))+' '+b.unit;$('pricelabel').textContent='Your unit price ($ per '+b.unit+')';
+ let word='';if(lp!==null){const f=v=>lp>=v[0]&&lp<=v[1];word=f([now[1],now[3]])?'Your price is in the range.':f([now[0],now[4]])?'Your price is at the edge: inside the flag limits, outside the range.':'Your price is out of line: '+(lp>now[4]?'too high':'too low')+' for this quantity and district.'}
+ $('says').innerHTML='<b>'+cash(Math.exp(now[1]))+' to '+cash(Math.exp(now[3]))+'</b> per '+b.unit+'<br>'+word;
+ const W=Math.max(320,Math.min(864,$('chart').clientWidth)),H=W<560?300:340,L=64,R=10,T=12,B=40,g=b.grid.map(r=>[r[0],...r.slice(1).map(v=>v+shift)]);
+ let lo=Math.min(...g.map(r=>r[1])),hi=Math.max(...g.map(r=>r[5]));if(lp!==null){lo=Math.min(lo,Math.max(lp,lo-2.5));hi=Math.max(hi,Math.min(lp,hi+2.5))}lo-=.1;hi+=.1;
+ const x0=g[0][0],x1=g[g.length-1][0],X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ $('chart').replaceChildren();const s=el($('chart'),'svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Unit price range against quantity'});
+ for(const t of ticks(lo,hi,6)){el(s,'line',{x1:L,x2:W-R,y1:Y(t),y2:Y(t),stroke:'#e6e1d6'});el(s,'text',{x:L-8,y:Y(t)+4,'text-anchor':'end'},cash(Math.exp(t)).replace(/\.0+$/,''))}
+ for(const t of ticks(x0,x1,W<560?4:8))el(s,'text',{x:X(t),y:H-20,'text-anchor':'middle'},num(Math.exp(t)).replace(/\.0$/,''));
+ el(s,'text',{x:(L+W-R)/2,y:H-2,'text-anchor':'middle'},'quantity on the job, '+b.unit);
+ const area=(i,j,o)=>el(s,'path',{d:'M'+g.map(r=>X(r[0])+','+Y(r[i])).join('L')+'L'+[...g].reverse().map(r=>X(r[0])+','+Y(r[j])).join('L')+'Z',fill:'#3b5bc4','fill-opacity':o});
+ area(1,5,.13);area(2,4,.28);el(s,'path',{d:'M'+g.map(r=>X(r[0])+','+Y(r[3])).join('L'),fill:'none',stroke:'#3b5bc4','stroke-width':2});
+ el(s,'line',{x1:X(x),x2:X(x),y1:T,y2:H-B,stroke:'#24211c','stroke-dasharray':'3 4'});
+ if(lp!==null){const y=Y(Math.max(lo,Math.min(hi,lp))),left=X(x)>W*.65,odd=lp<now[0]||lp>now[4];el(s,'circle',{cx:X(x),cy:y,r:7,fill:odd?'#c8431b':'#24211c',stroke:'#faf8f3','stroke-width':2});el(s,'text',{x:X(x)+(left?-13:13),y:y+5,'text-anchor':left?'end':'start',class:'k'},'your price')}
+}
+function districts(){const b=book(),keep=$('district').value,s=$('district');s.replaceChildren(...Object.keys(b.districts).map(d=>new Option('District '+d,d)));s.value=keep in b.districts?keep:'4' in b.districts?'4':s.options[0].value}
+for(const k in D.books)$('item').add(new Option(D.books[k].name,k));
+$('item').onchange=()=>{touched=false;districts();draw()};$('district').onchange=draw;$('qty').oninput=draw;$('price').oninput=()=>{touched=true;draw()};
+const story={'in line':'Everyone is in line','bidder alone':'One bidder is alone','job is unusual':'The whole job is unusual'};
+const tell={'in line':'All bids fall inside the flag limits.','bidder alone':'The rivals agree with history. One price does not, so check it for a slip or an unbalanced bid.','job is unusual':'History would flag every bidder. They agree with each other, so look at the job first.'};
+function jobs(){$('jobs').replaceChildren();for(const j of D.jobs){const d=document.createElement('div');d.className='job';const h=document.createElement('h3');h.textContent=story[j.kind];const p=document.createElement('p');p.textContent=tell[j.kind];const q=document.createElement('p');q.className='soft';q.textContent=`${j.name}, ${num(j.quantity)} ${j.unit}. Contract ${j.contract}, opened ${j.date}. Expected ${cash(j.low)} to ${cash(j.high)}.`;d.append(h,p);$('jobs').append(d);
+ const W=Math.max(320,Math.min(864,$('jobs').clientWidth)),H=84,l=Math.log,all=[j.floor,j.ceiling,...j.prices].map(l),lo=Math.min(...all)-.12,hi=Math.max(...all)+.12,X=v=>10+(l(v)-lo)/(hi-lo)*(W-20),s=el(d,'svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Bids: '+j.prices.map(cash).join(', ')});
+ el(s,'rect',{x:X(j.floor),y:16,width:X(j.ceiling)-X(j.floor),height:34,fill:'#3b5bc4','fill-opacity':.13});el(s,'rect',{x:X(j.low),y:16,width:X(j.high)-X(j.low),height:34,fill:'#3b5bc4','fill-opacity':.28});
+ j.prices.forEach((v,i)=>{const odd=j.verdicts[i]!='in line',c=el(s,'circle',{cx:X(v),cy:33,r:7,fill:odd?'#c8431b':'#24211c',stroke:'#faf8f3','stroke-width':2});el(c,'title',{},cash(v)+': '+j.verdicts[i])});
+ for(const t of ticks(lo+.05,hi-.05,W<560?4:7)){const v=Math.exp(t);el(s,'line',{x1:X(v),x2:X(v),y1:54,y2:59,stroke:'#a59d8d'});el(s,'text',{x:X(v),y:74,'text-anchor':'middle'},cash(v).replace(/\.0+$/,''))}
+ d.append(q)}}
+const R=D.results,O=R.overall,names={bidlens:'bidlens','search tips':'Search tips',statewide:'Statewide prices'};
+$('intro').textContent=`We priced ${O.bidlens.contracts.toLocaleString('en-US')} item prices on contracts opened ${R.test_period[0]} to ${R.test_period[1]}, using only earlier bids each time, and checked them against ${O.bidlens.bids.toLocaleString('en-US')} real bids.`;
+$('scores').innerHTML='<tr><th>Method</th><th>Bids in range</th><th>High over low</th><th>Usual miss</th></tr>'+Object.keys(names).map(m=>`<tr class="${m=='bidlens'?'us':''}"><td>${names[m]}</td><td>${pc(O[m].coverage)}</td><td>${O[m].width.toFixed(1)}</td><td>${pc(O[m].typical_error)}</td></tr>`).join('');
+const V=R.verdicts;$('who').textContent=`${V.out_of_line_bids.toLocaleString('en-US')} of ${V.bids_with_rivals.toLocaleString('en-US')} test bids were outside the flag limits. In ${V.job_is_unusual.toLocaleString('en-US')} of them (${pc(V.job_is_unusual/V.out_of_line_bids)}) the rival bids had moved too, so the job was unusual and not the bidder. In ${V.bidder_alone.toLocaleString('en-US')} the bidder was alone, and ${V.unclear.toLocaleString('en-US')} were unclear.`;
+$('foot').textContent=`Prices: Caltrans Contract Cost Data, bids opened ${D.first} to ${D.last}. Fixed statistics, no language model. A range describes past bids. It is not a cost estimate, and a price outside it is not proof of a mistake or of wrongdoing.`;
+districts();draw();jobs();let w=innerWidth;addEventListener('resize',()=>{if(w!=innerWidth){w=innerWidth;draw();jobs()}});
+</script></body></html>
