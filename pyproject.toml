@@ -1,0 +1,25 @@
+[project]
+name = "bidlens"
+version = "0.1.0"
+description = "Gives an estimator a price range for a road construction pay item, and shows whether an odd bid is odd alone or the whole job was."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Ahmad Kashif" }]
+dependencies = ["numpy>=2.0"]
+
+[project.scripts]
+bidlens = "bidlens.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bidlens"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

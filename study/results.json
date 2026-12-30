@@ -1,0 +1,659 @@
+{
+ "test_period": [
+  "2025-01-01",
+  "2026-12-10"
+ ],
+ "newest_bid": "2026-12-10",
+ "rows_loaded": 81064,
+ "overall": {
+  "bidlens": {
+   "coverage": 0.8057,
+   "width": 4.0377,
+   "interval_score": 2.4073,
+   "typical_error": 0.2742,
+   "outside_limits": 0.0433,
+   "contracts": 3300,
+   "bids": 18989
+  },
+  "search tips": {
+   "coverage": 0.8151,
+   "width": 4.5357,
+   "interval_score": 2.4317,
+   "typical_error": 0.3043,
+   "outside_limits": 0.0613,
+   "contracts": 3300,
+   "bids": 18989
+  },
+  "statewide": {
+   "coverage": 0.8103,
+   "width": 10.1359,
+   "interval_score": 3.4017,
+   "typical_error": 0.5635,
+   "outside_limits": 0.0456,
+   "contracts": 3300,
+   "bids": 18989
+  }
+ },
+ "items": {
+  "120159": {
+   "bidlens": {
+    "coverage": 0.8299,
+    "width": 6.288,
+    "interval_score": 2.6841,
+    "typical_error": 0.5494,
+    "outside_limits": 0.0306,
+    "contracts": 179,
+    "bids": 1040
+   },
+   "search tips": {
+    "coverage": 0.8279,
+    "width": 7.6744,
+    "interval_score": 2.843,
+    "typical_error": 0.5,
+    "outside_limits": 0.0572,
+    "contracts": 179,
+    "bids": 1040
+   },
+   "statewide": {
+    "coverage": 0.8429,
+    "width": 20.6897,
+    "interval_score": 4.2378,
+    "typical_error": 1.0,
+    "outside_limits": 0.0327,
+    "contracts": 179,
+    "bids": 1040
+   }
+  },
+  "129000": {
+   "bidlens": {
+    "coverage": 0.8373,
+    "width": 4.2374,
+    "interval_score": 1.7332,
+    "typical_error": 0.3463,
+    "outside_limits": 0.0,
+    "contracts": 6,
+    "bids": 34
+   },
+   "search tips": {
+    "coverage": 0.6944,
+    "width": 3.2835,
+    "interval_score": 1.997,
+    "typical_error": 0.7455,
+    "outside_limits": 0.1111,
+    "contracts": 6,
+    "bids": 34
+   },
+   "statewide": {
+    "coverage": 0.5635,
+    "width": 4.9676,
+    "interval_score": 3.4665,
+    "typical_error": 1.225,
+    "outside_limits": 0.2222,
+    "contracts": 6,
+    "bids": 34
+   }
+  },
+  "130640": {
+   "bidlens": {
+    "coverage": 0.8106,
+    "width": 3.1153,
+    "interval_score": 1.7224,
+    "typical_error": 0.1846,
+    "outside_limits": 0.036,
+    "contracts": 312,
+    "bids": 1866
+   },
+   "search tips": {
+    "coverage": 0.8218,
+    "width": 2.9617,
+    "interval_score": 1.7338,
+    "typical_error": 0.2,
+    "outside_limits": 0.0459,
+    "contracts": 312,
+    "bids": 1866
+   },
+   "statewide": {
+    "coverage": 0.8289,
+    "width": 3.6476,
+    "interval_score": 2.0247,
+    "typical_error": 0.2563,
+    "outside_limits": 0.0367,
+    "contracts": 312,
+    "bids": 1866
+   }
+  },
+  "190101": {
+   "bidlens": {
+    "coverage": 0.7784,
+    "width": 4.2191,
+    "interval_score": 2.2364,
+    "typical_error": 0.2904,
+    "outside_limits": 0.0486,
+    "contracts": 293,
+    "bids": 1792
+   },
+   "search tips": {
+    "coverage": 0.7963,
+    "width": 5.4545,
+    "interval_score": 2.4662,
+    "typical_error": 0.3795,
+    "outside_limits": 0.0594,
+    "contracts": 293,
+    "bids": 1792
+   },
+   "statewide": {
+    "coverage": 0.7886,
+    "width": 12.2449,
+    "interval_score": 3.7326,
+    "typical_error": 0.7206,
+    "outside_limits": 0.0585,
+    "contracts": 293,
+    "bids": 1792
+   }
+  },
+  "210430": {
+   "bidlens": {
+    "coverage": 0.772,
+    "width": 4.0272,
+    "interval_score": 2.4807,
+    "typical_error": 0.3162,
+    "outside_limits": 0.0633,
+    "contracts": 137,
+    "bids": 790
+   },
+   "search tips": {
+    "coverage": 0.7917,
+    "width": 4.8266,
+    "interval_score": 2.3952,
+    "typical_error": 0.4639,
+    "outside_limits": 0.0951,
+    "contracts": 137,
+    "bids": 790
+   },
+   "statewide": {
+    "coverage": 0.8361,
+    "width": 9.0909,
+    "interval_score": 2.8556,
+    "typical_error": 0.6667,
+    "outside_limits": 0.0238,
+    "contracts": 137,
+    "bids": 790
+   }
+  },
+  "260203": {
+   "bidlens": {
+    "coverage": 0.7945,
+    "width": 3.5885,
+    "interval_score": 2.0772,
+    "typical_error": 0.2613,
+    "outside_limits": 0.05,
+    "contracts": 255,
+    "bids": 1531
+   },
+   "search tips": {
+    "coverage": 0.8214,
+    "width": 4.3,
+    "interval_score": 2.1371,
+    "typical_error": 0.2931,
+    "outside_limits": 0.0698,
+    "contracts": 255,
+    "bids": 1531
+   },
+   "statewide": {
+    "coverage": 0.8227,
+    "width": 7.5,
+    "interval_score": 2.7283,
+    "typical_error": 0.6162,
+    "outside_limits": 0.0431,
+    "contracts": 255,
+    "bids": 1531
+   }
+  },
+  "390132": {
+   "bidlens": {
+    "coverage": 0.8253,
+    "width": 2.9472,
+    "interval_score": 1.605,
+    "typical_error": 0.1946,
+    "outside_limits": 0.0435,
+    "contracts": 462,
+    "bids": 2746
+   },
+   "search tips": {
+    "coverage": 0.861,
+    "width": 4.8894,
+    "interval_score": 1.7817,
+    "typical_error": 0.2363,
+    "outside_limits": 0.0436,
+    "contracts": 462,
+    "bids": 2746
+   },
+   "statewide": {
+    "coverage": 0.8119,
+    "width": 10.2077,
+    "interval_score": 3.0241,
+    "typical_error": 0.7348,
+    "outside_limits": 0.0484,
+    "contracts": 462,
+    "bids": 2746
+   }
+  },
+  "390137": {
+   "bidlens": {
+    "coverage": 0.7875,
+    "width": 1.6601,
+    "interval_score": 0.8797,
+    "typical_error": 0.1158,
+    "outside_limits": 0.0549,
+    "contracts": 133,
+    "bids": 732
+   },
+   "search tips": {
+    "coverage": 0.7954,
+    "width": 1.6072,
+    "interval_score": 0.9557,
+    "typical_error": 0.1176,
+    "outside_limits": 0.0771,
+    "contracts": 133,
+    "bids": 732
+   },
+   "statewide": {
+    "coverage": 0.8173,
+    "width": 3.2143,
+    "interval_score": 1.7696,
+    "typical_error": 0.2053,
+    "outside_limits": 0.042,
+    "contracts": 133,
+    "bids": 732
+   }
+  },
+  "394073": {
+   "bidlens": {
+    "coverage": 0.7772,
+    "width": 9.7713,
+    "interval_score": 3.3886,
+    "typical_error": 0.7646,
+    "outside_limits": 0.0259,
+    "contracts": 110,
+    "bids": 583
+   },
+   "search tips": {
+    "coverage": 0.8087,
+    "width": 17.4359,
+    "interval_score": 3.565,
+    "typical_error": 1.0367,
+    "outside_limits": 0.0513,
+    "contracts": 110,
+    "bids": 583
+   },
+   "statewide": {
+    "coverage": 0.8604,
+    "width": 45.1893,
+    "interval_score": 4.4967,
+    "typical_error": 2.4187,
+    "outside_limits": 0.0391,
+    "contracts": 110,
+    "bids": 583
+   }
+  },
+  "397005": {
+   "bidlens": {
+    "coverage": 0.7986,
+    "width": 7.5147,
+    "interval_score": 5.1759,
+    "typical_error": 0.4227,
+    "outside_limits": 0.0509,
+    "contracts": 451,
+    "bids": 2540
+   },
+   "search tips": {
+    "coverage": 0.8082,
+    "width": 9.4711,
+    "interval_score": 4.5227,
+    "typical_error": 0.3593,
+    "outside_limits": 0.0512,
+    "contracts": 451,
+    "bids": 2540
+   },
+   "statewide": {
+    "coverage": 0.8177,
+    "width": 10.7699,
+    "interval_score": 5.7672,
+    "typical_error": 0.5333,
+    "outside_limits": 0.0229,
+    "contracts": 451,
+    "bids": 2540
+   }
+  },
+  "398200": {
+   "bidlens": {
+    "coverage": 0.8213,
+    "width": 4.9875,
+    "interval_score": 2.1209,
+    "typical_error": 0.3928,
+    "outside_limits": 0.0403,
+    "contracts": 369,
+    "bids": 2052
+   },
+   "search tips": {
+    "coverage": 0.8282,
+    "width": 6.4968,
+    "interval_score": 2.3616,
+    "typical_error": 0.4909,
+    "outside_limits": 0.0498,
+    "contracts": 369,
+    "bids": 2052
+   },
+   "statewide": {
+    "coverage": 0.7688,
+    "width": 18.5185,
+    "interval_score": 4.287,
+    "typical_error": 1.2667,
+    "outside_limits": 0.064,
+    "contracts": 369,
+    "bids": 2052
+   }
+  },
+  "510051": {
+   "bidlens": {
+    "coverage": 0.877,
+    "width": 3.3835,
+    "interval_score": 1.4102,
+    "typical_error": 0.1475,
+    "outside_limits": 0.0103,
+    "contracts": 30,
+    "bids": 150
+   },
+   "search tips": {
+    "coverage": 0.845,
+    "width": 3.3019,
+    "interval_score": 1.5233,
+    "typical_error": 0.2328,
+    "outside_limits": 0.0737,
+    "contracts": 30,
+    "bids": 150
+   },
+   "statewide": {
+    "coverage": 0.8403,
+    "width": 3.8462,
+    "interval_score": 1.7976,
+    "typical_error": 0.3386,
+    "outside_limits": 0.056,
+    "contracts": 30,
+    "bids": 150
+   }
+  },
+  "510053": {
+   "bidlens": {
+    "coverage": 0.7843,
+    "width": 3.5505,
+    "interval_score": 2.1675,
+    "typical_error": 0.3313,
+    "outside_limits": 0.0656,
+    "contracts": 56,
+    "bids": 292
+   },
+   "search tips": {
+    "coverage": 0.8182,
+    "width": 4.3034,
+    "interval_score": 2.0644,
+    "typical_error": 0.2696,
+    "outside_limits": 0.0636,
+    "contracts": 56,
+    "bids": 292
+   },
+   "statewide": {
+    "coverage": 0.8656,
+    "width": 5.6997,
+    "interval_score": 2.3877,
+    "typical_error": 0.3625,
+    "outside_limits": 0.044,
+    "contracts": 56,
+    "bids": 292
+   }
+  },
+  "510060": {
+   "bidlens": {
+    "coverage": 0.8579,
+    "width": 3.0831,
+    "interval_score": 1.4019,
+    "typical_error": 0.2118,
+    "outside_limits": 0.0089,
+    "contracts": 39,
+    "bids": 204
+   },
+   "search tips": {
+    "coverage": 0.8379,
+    "width": 2.7518,
+    "interval_score": 1.6214,
+    "typical_error": 0.1917,
+    "outside_limits": 0.079,
+    "contracts": 39,
+    "bids": 204
+   },
+   "statewide": {
+    "coverage": 0.8585,
+    "width": 3.9846,
+    "interval_score": 2.2907,
+    "typical_error": 0.3461,
+    "outside_limits": 0.0598,
+    "contracts": 39,
+    "bids": 204
+   }
+  },
+  "520102": {
+   "bidlens": {
+    "coverage": 0.841,
+    "width": 3.3129,
+    "interval_score": 2.0757,
+    "typical_error": 0.2167,
+    "outside_limits": 0.0344,
+    "contracts": 73,
+    "bids": 399
+   },
+   "search tips": {
+    "coverage": 0.7942,
+    "width": 3.8078,
+    "interval_score": 2.1107,
+    "typical_error": 0.25,
+    "outside_limits": 0.0709,
+    "contracts": 73,
+    "bids": 399
+   },
+   "statewide": {
+    "coverage": 0.7886,
+    "width": 6.6667,
+    "interval_score": 3.0054,
+    "typical_error": 0.6129,
+    "outside_limits": 0.0682,
+    "contracts": 73,
+    "bids": 399
+   }
+  },
+  "650018": {
+   "bidlens": {
+    "coverage": 0.8026,
+    "width": 4.1711,
+    "interval_score": 2.1554,
+    "typical_error": 0.3227,
+    "outside_limits": 0.0401,
+    "contracts": 111,
+    "bids": 672
+   },
+   "search tips": {
+    "coverage": 0.7062,
+    "width": 3.6559,
+    "interval_score": 2.414,
+    "typical_error": 0.424,
+    "outside_limits": 0.1361,
+    "contracts": 111,
+    "bids": 672
+   },
+   "statewide": {
+    "coverage": 0.7804,
+    "width": 4.8542,
+    "interval_score": 2.3971,
+    "typical_error": 0.3699,
+    "outside_limits": 0.0616,
+    "contracts": 111,
+    "bids": 672
+   }
+  },
+  "731504": {
+   "bidlens": {
+    "coverage": 0.7974,
+    "width": 2.9877,
+    "interval_score": 1.6816,
+    "typical_error": 0.1624,
+    "outside_limits": 0.04,
+    "contracts": 64,
+    "bids": 398
+   },
+   "search tips": {
+    "coverage": 0.7886,
+    "width": 2.9072,
+    "interval_score": 1.7891,
+    "typical_error": 0.2194,
+    "outside_limits": 0.0719,
+    "contracts": 64,
+    "bids": 398
+   },
+   "statewide": {
+    "coverage": 0.7744,
+    "width": 4.0,
+    "interval_score": 2.2282,
+    "typical_error": 0.3502,
+    "outside_limits": 0.038,
+    "contracts": 64,
+    "bids": 398
+   }
+  },
+  "731623": {
+   "bidlens": {
+    "coverage": 0.7775,
+    "width": 3.1931,
+    "interval_score": 1.8204,
+    "typical_error": 0.273,
+    "outside_limits": 0.0414,
+    "contracts": 50,
+    "bids": 251
+   },
+   "search tips": {
+    "coverage": 0.762,
+    "width": 3.3489,
+    "interval_score": 2.0183,
+    "typical_error": 0.2261,
+    "outside_limits": 0.0889,
+    "contracts": 50,
+    "bids": 251
+   },
+   "statewide": {
+    "coverage": 0.7885,
+    "width": 3.7985,
+    "interval_score": 2.1906,
+    "typical_error": 0.2791,
+    "outside_limits": 0.0762,
+    "contracts": 50,
+    "bids": 251
+   }
+  },
+  "832006": {
+   "bidlens": {
+    "coverage": 0.7827,
+    "width": 2.1153,
+    "interval_score": 1.1808,
+    "typical_error": 0.1697,
+    "outside_limits": 0.0455,
+    "contracts": 117,
+    "bids": 656
+   },
+   "search tips": {
+    "coverage": 0.7976,
+    "width": 2.3374,
+    "interval_score": 1.3024,
+    "typical_error": 0.1614,
+    "outside_limits": 0.0838,
+    "contracts": 117,
+    "bids": 656
+   },
+   "statewide": {
+    "coverage": 0.7578,
+    "width": 2.4638,
+    "interval_score": 1.7289,
+    "typical_error": 0.2739,
+    "outside_limits": 0.0616,
+    "contracts": 117,
+    "bids": 656
+   }
+  },
+  "846012": {
+   "bidlens": {
+    "coverage": 0.8598,
+    "width": 3.6014,
+    "interval_score": 1.8287,
+    "typical_error": 0.3645,
+    "outside_limits": 0.0236,
+    "contracts": 53,
+    "bids": 261
+   },
+   "search tips": {
+    "coverage": 0.8468,
+    "width": 3.4434,
+    "interval_score": 1.8723,
+    "typical_error": 0.2978,
+    "outside_limits": 0.0633,
+    "contracts": 53,
+    "bids": 261
+   },
+   "statewide": {
+    "coverage": 0.8628,
+    "width": 3.568,
+    "interval_score": 2.0202,
+    "typical_error": 0.3333,
+    "outside_limits": 0.0463,
+    "contracts": 53,
+    "bids": 261
+   }
+  }
+ },
+ "slips": {
+  "none (real bids)": {
+   "bidlens": 0.0417,
+   "search tips": 0.0614,
+   "statewide": 0.0481,
+   "bidlens and rivals": 0.077
+  },
+  "ten times too high": {
+   "bidlens": 0.9126,
+   "search tips": 0.9173,
+   "statewide": 0.5946,
+   "bidlens and rivals": 0.9596
+  },
+  "double": {
+   "bidlens": 0.2163,
+   "search tips": 0.2486,
+   "statewide": 0.0893,
+   "bidlens and rivals": 0.3312
+  },
+  "half": {
+   "bidlens": 0.2946,
+   "search tips": 0.3573,
+   "statewide": 0.2797,
+   "bidlens and rivals": 0.3819
+  },
+  "ten times too low": {
+   "bidlens": 0.8099,
+   "search tips": 0.8535,
+   "statewide": 0.7129,
+   "bidlens and rivals": 0.8602
+  }
+ },
+ "verdicts": {
+  "out_of_line_bids": 765,
+  "job_is_unusual": 222,
+  "unclear": 228,
+  "bidder_alone": 315,
+  "away_from_rivals": 636,
+  "bids_with_rivals": 18509
+ }
+}
